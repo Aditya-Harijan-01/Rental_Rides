@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Rides</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Rental Rides</h1>
+            <div id="auth-section">
+                <button id="login-btn" onclick="showLogin()">Login</button>
+                <button id="register-btn" onclick="showRegister()">Register</button>
+            </div>
+            <div id="user-section" style="display: none;">
+                <span id="user-info"></span>
+                <button id="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="auth-forms" style="display: none;">
+                <div id="login-form">
+                    <h2>Login</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <input type="email" id="login-email" placeholder="Email" required>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <button type="submit">Login</button>
+                    </form>
+                </div>
+                <div id="register-form" style="display: none;">
+                    <h2>Register</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <input type="text" id="register-name" placeholder="Name" required>
+                        <input type="email" id="register-email" placeholder="Email" required>
+                        <input type="password" id="register-password" placeholder="Password" required>
+                        <select id="register-role" required>
+                            <option value="user">User</option>
+                            <option value="owner">Vehicle Owner</option>
+                        </select>
+                        <button type="submit">Register</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="dashboard" style="display: none;">
+                <div class="dashboard-nav">
+                    <button onclick="showVehicles()">View Vehicles</button>
+                    <button onclick="showMyBookings()" id="bookings-btn">My Bookings</button>
+                    <button onclick="showAddVehicle()" id="add-vehicle-btn" style="display: none;">Add Vehicle</button>
+                </div>
+
+                <div id="vehicles-section">
+                    <h2>Available Vehicles</h2>
+                    <div id="vehicles-list" class="vehicles-grid"></div>
+                </div>
+
+                <div id="bookings-section" style="display: none;">
+                    <h2>My Bookings</h2>
+                    <div id="bookings-list"></div>
+                </div>
+
+                <div id="add-vehicle-section" style="display: none;">
+                    <h2>Add New Vehicle</h2>
+                    <form onsubmit="handleAddVehicle(event)">
+                        <input type="text" id="vehicle-name" placeholder="Vehicle Title" required>
+                        <input type="text" id="vehicle-type" placeholder="Type (bike or car)" required>
+                        <input type="number" id="vehicle-price" placeholder="Price per hour" step="0.01" required>
+                        <input type="text" id="vehicle-location" placeholder="Location" required>
+                        <button type="submit">Add Vehicle</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Vehicle Details Modal -->
+    <div id="vehicle-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="vehicle-details"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
