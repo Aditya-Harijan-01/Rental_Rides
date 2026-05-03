@@ -4,6 +4,7 @@ import { registerUser, loginUser } from "./auth.service.js";
 export const register = async (req, res) => {
   try {
     const data = await registerUser(req.body);
+    console.log("Registered user:", data);
 
     res.status(201).json({
       success: true,

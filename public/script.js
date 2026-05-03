@@ -78,10 +78,9 @@ async function handleLogin(event) {
         const data = await response.json();
 
         if (response.ok) {
-            currentToken = data.token;
+            currentToken = data.data.token;
             localStorage.setItem('token', currentToken);
-            await fetchUserProfile();
-            showSuccess('Login successful!');
+            window.location.href = '/dashboard';
         } else {
             showError(data.message || 'Login failed');
         }
@@ -306,12 +305,16 @@ function showAddVehicle() {
 async function handleAddVehicle(event) {
     event.preventDefault();
 
-    if (!currentToken) return;
+    if (!currentToken) {
+        showError('Please login to add a vehicle');
+        return;
+    }
 
-    const title = document.getElementById('vehicle-name').value;
-    const type = document.getElementById('vehicle-type').value;
-    const pricePerHour = parseFloat(document.getElementById('vehicle-price').value);
-    const location = document.getElementById('vehicle-location').value;
+    const title = document.getElementById('title').value.trim();
+    const selectedType = document.getElementById('type').value;
+    const pricePerHour = parseFloat(document.getElementById('pricePerHour').value);
+    const location = document.getElementById('location').value.trim();
+    const type = selectedType === 'two' ? 'bike' : 'car';
 
     try {
         const response = await fetch(`${API_BASE}/vehicles`, {

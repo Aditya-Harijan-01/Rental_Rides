@@ -62,13 +62,108 @@
                     <div id="bookings-list"></div>
                 </div>
 
-                <div id="add-vehicle-section" style="display: none;">
+                <!-- <div id="add-vehicle-section" style="display: none;">
                     <h2>Add New Vehicle</h2>
                     <form onsubmit="handleAddVehicle(event)">
                         <input type="text" id="vehicle-name" placeholder="Vehicle Title" required>
                         <input type="text" id="vehicle-type" placeholder="Type (bike or car)" required>
                         <input type="number" id="vehicle-price" placeholder="Price per hour" step="0.01" required>
                         <input type="text" id="vehicle-location" placeholder="Location" required>
+                        <button type="submit">Add Vehicle</button>
+                    </form>
+                </div> -->
+                <div id="add-vehicle-section" style="display: none;">
+                    <h2>Add New Vehicle</h2>
+
+                    <form onsubmit="handleAddVehicle(event)" enctype="multipart/form-data">
+
+                        <!-- Basic Details -->
+                        <h3>Basic Details</h3>
+                        <input type="text" id="title" placeholder="Vehicle Title" required>
+
+                        <select id="type" required>
+                            <option value="">Select Type</option>
+                            <option value="two">Two Wheeler</option>
+                            <option value="four">Four Wheeler</option>
+                        </select>
+
+                        <input type="text" id="category" placeholder="Category (Bike, SUV, etc.)" required>
+                        <input type="text" id="brand" placeholder="Brand" required>
+                        <input type="text" id="model" placeholder="Model" required>
+                        <input type="number" id="year" placeholder="Manufacturing Year" required>
+                        <input type="text" id="color" placeholder="Color" required>
+
+                        <!-- Legal Details -->
+                        <h3>Registration & Legal</h3>
+                        <input type="text" id="regNumber" placeholder="Registration Number" required>
+                        <label>RC Document</label>
+                        <input type="file" id="rcDoc" required>
+
+                        <input type="text" id="insuranceProvider" placeholder="Insurance Provider" required>
+                        <input type="date" id="insuranceExpiry" required>
+
+                        <label>PUC Certificate</label>
+                        <input type="file" id="pucDoc" required>
+
+                        <input type="text" id="ownerName" placeholder="Owner Name" required>
+                        <input type="text" id="ownerContact" placeholder="Owner Contact" required>
+
+                        <!-- Technical Specs -->
+                        <h3>Technical Specifications</h3>
+
+                        <!-- Two Wheeler -->
+                        <div id="two-wheeler-fields">
+                            <input type="number" id="engineCapacity" placeholder="Engine Capacity (cc)">
+                        </div>
+
+                        <!-- Common -->
+                        <input type="number" id="mileage" placeholder="Mileage (km/l)" required>
+
+                        <select id="fuelType" required>
+                            <option value="">Fuel Type</option>
+                            <option>Petrol</option>
+                            <option>Diesel</option>
+                            <option>CNG</option>
+                            <option>Electric</option>
+                        </select>
+
+                        <!-- Four Wheeler -->
+                        <div id="four-wheeler-fields">
+                            <select id="transmission">
+                                <option value="">Transmission</option>
+                                <option>Manual</option>
+                                <option>Automatic</option>
+                            </select>
+
+                            <input type="number" id="seatingCapacity" placeholder="Seating Capacity">
+                        </div>
+
+                        <!-- Media Upload -->
+                        <h3>Vehicle Images</h3>
+                        <label>Front Image</label>
+                        <input type="file" id="frontImage" required>
+
+                        <label>Back Image</label>
+                        <input type="file" id="backImage" required>
+
+                        <label>Interior Image</label>
+                        <input type="file" id="interiorImage">
+
+                        <!-- Pricing -->
+                        <h3>Pricing & Availability</h3>
+                        <input type="number" id="pricePerHour" placeholder="Price per Hour" required>
+                        <input type="number" id="pricePerDay" placeholder="Price per Day" required>
+                        <input type="number" id="deposit" placeholder="Security Deposit" required>
+
+                        <input type="text" id="location" placeholder="Pickup Location" required>
+
+                        <select id="status" required>
+                            <option value="">Availability</option>
+                            <option value="available">Available</option>
+                            <option value="booked">Booked</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+
                         <button type="submit">Add Vehicle</button>
                     </form>
                 </div>

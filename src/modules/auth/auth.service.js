@@ -13,7 +13,7 @@ const generateToken = (user) => {
 
 // Register User
 export const registerUser = async (data) => {
-  const { name, email, password } = data;
+  const { name, email, password, role } = data;
 
   // Check if user exists
   const existingUser = await User.findOne({ email });
@@ -29,6 +29,7 @@ export const registerUser = async (data) => {
     name,
     email,
     password: hashedPassword,
+    role
   });
 
   return {
